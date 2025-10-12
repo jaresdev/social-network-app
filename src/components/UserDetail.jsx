@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom"
 import { useState, useEffect } from "react"
+import AlbumsList from './AlbumList'
 
 function UserDetail() {
   const { id } = useParams()
@@ -33,7 +34,7 @@ function UserDetail() {
       <p><strong>Website:</strong> {user.website}</p>
       <p><strong>Company:</strong> {user.company.name}</p>
 
-      <h3>Albums ({albums.length})</h3>
+      <AlbumsList albums={albums} />
       <h3>TODOs ({todos.length})</h3>
     </div>
   )
