@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom"
 import { useState, useEffect } from "react"
 import AlbumsList from './AlbumList'
+import TodoList from './TodoList'
 
 function UserDetail() {
   const { id } = useParams()
@@ -22,6 +23,10 @@ function UserDetail() {
     })
   }, [id])
 
+  const handleTodosUpdate = (updatedTodos) => {
+    setTodos(updatedTodos)
+  }
+
   if (loading) return <div>Loading...</div>
   if (!user) return <div>User not found</div>
 
@@ -35,7 +40,7 @@ function UserDetail() {
       <p><strong>Company:</strong> {user.company.name}</p>
 
       <AlbumsList albums={albums} />
-      <h3>TODOs ({todos.length})</h3>
+      <TodoList todos={todos} onTodosUpdate={handleTodosUpdate} />
     </div>
   )
 }
