@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import UserList from './components/UserLiest';
+import UserDetail from './components/UserDetail';
 
 function App() {
 
@@ -14,6 +15,7 @@ function App() {
         <main>
           <Routes>
             <Route path="/" element={<UserList />} />
+            <Route path="/user/:id" element={<UserDetail />} />
           </Routes>
         </main>
       </div>
