@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import UserList from './components/UserLiest';
 import UserDetail from './components/UserDetail';
+import RecentAlbums from './components/RecentAlbums';
 
 function App() {
 
@@ -11,6 +12,8 @@ function App() {
           <h1>Social Network</h1>
           <Link to="/">Users</Link>
         </nav>
+
+        <RecentAlbums />
 
         <main>
           <Routes>

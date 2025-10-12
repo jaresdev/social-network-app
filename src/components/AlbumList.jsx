@@ -38,6 +38,8 @@ function AlbumList({ albums }) {
     const filtered = recent.filter(item => item.id !== album.id)
     const updated = [{ id: album.id, title: album.title }, ...filtered].slice(0, 5)
     localStorage.setItem('recentAlbums', JSON.stringify(updated))
+
+    window.dispatchEvent(new Event('recentAlbumsUpdated'))
   }
 
   return (
