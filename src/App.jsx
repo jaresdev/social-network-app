@@ -1,10 +1,23 @@
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import UserList from './components/UserLiest';
 
 function App() {
 
   return (
-    <>
-      <h1>Social Network App</h1>
-    </>
+    <Router>
+      <div className="app">
+        <nav>
+          <h1>Social Network</h1>
+          <Link to="/">Users</Link>
+        </nav>
+
+        <main>
+          <Routes>
+            <Route path="/" element={<h2>User List</h2>} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
   )
 }
 
