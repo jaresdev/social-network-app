@@ -13,7 +13,7 @@ function App() {
 
         <main>
           <Routes>
-            <Route path="/" element={<h2>User List</h2>} />
+            <Route path="/" element={<UserList />} />
           </Routes>
         </main>
       </div>
